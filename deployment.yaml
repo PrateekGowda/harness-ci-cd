@@ -1,22 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-app
+---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-demo
+  name: demo-app
   labels:
-    app: nginx-demo
+    app: demo-app
 spec:
   replicas: 4
   selector:
     matchLabels:
-      app: nginx-demo
+      app: demo-app
   template:
     metadata:
       labels:
-        app: nginx-demo
+        app: demo-app
     spec:
       containers:
-        - name: nginx
-          image: nginx-demo:latest
+        - name: customNginxBuilt
+          image: prateektl/harness-ci-cd-assignment:2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
