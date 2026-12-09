@@ -4,7 +4,7 @@ image: <+artifacts.primary.image>
 # Or hardcode:
 # image: prateektl/harness-ci-cd-assignment:2
 imagePullPolicy: IfNotPresent
-containerName: customNginxBuilt
+containerName: customnginximage
 service:
   port: 80
   targetPort: http
