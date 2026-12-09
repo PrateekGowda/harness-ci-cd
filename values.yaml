@@ -1,0 +1,18 @@
+name: demo-app
+replicas: 4
+image: <+artifacts.primary.image>
+# Or hardcode:
+# image: prateektl/harness-ci-cd-assignment:2
+imagePullPolicy: IfNotPresent
+containerName: customNginxBuilt
+service:
+  port: 80
+  targetPort: http
+containerPort: 80
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
